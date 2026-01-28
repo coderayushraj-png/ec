@@ -30,7 +30,7 @@ export async function analyzeComplaint(title: string, description: string) {
 
     return JSON.parse(response.text);
   } catch (error) {
-    console.error("Gemini Analysis failed:", error);
+    console.error("Analysis failed:", error);
     return null;
   }
 }
@@ -46,7 +46,7 @@ export async function suggestResolution(title: string, description: string) {
     });
     return response.text?.trim();
   } catch (error) {
-    console.error("Gemini Resolution Suggestion failed:", error);
+    console.error("Resolution Suggestion failed:", error);
     return "Issue acknowledged. We are looking into this promptly.";
   }
 }
