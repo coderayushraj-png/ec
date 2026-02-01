@@ -37,9 +37,9 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ user, complaints, activ
 
   // Analytics data
   const statusData = [
-    { name: 'Pending', value: complaints.filter(c => c.status === ComplaintStatus.PENDING).length, color: '#f59e0b' },
-    { name: 'In Progress', value: complaints.filter(c => c.status === ComplaintStatus.IN_PROGRESS).length, color: '#3b82f6' },
-    { name: 'Resolved', value: complaints.filter(c => c.status === ComplaintStatus.RESOLVED).length, color: '#10b981' }
+    { name: 'Pending', value: complaints.filter(c => c.status === ComplaintStatus.PENDING).length, color: '#D1FAE5' },
+    { name: 'In Progress', value: complaints.filter(c => c.status === ComplaintStatus.IN_PROGRESS).length, color: '#A7F3D0' },
+    { name: 'Resolved', value: complaints.filter(c => c.status === ComplaintStatus.RESOLVED).length, color: '#0F766E' }
   ];
 
   const categoryData = Object.values(ComplaintCategory).map(cat => ({
@@ -86,12 +86,12 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ user, complaints, activ
           <div className="space-y-1">
             <p className="text-slate-500 dark:text-slate-400 flex justify-between gap-4">
               <span>Count:</span>
-              <span className="text-indigo-600 dark:text-indigo-400 font-bold">{value}</span>
+              <span className="text-[#0F766E] dark:text-[#14B8A6] font-bold">{value}</span>
             </p>
             {total > 0 && (
               <p className="text-slate-500 dark:text-slate-400 flex justify-between gap-4">
                 <span>Share:</span>
-                <span className="text-indigo-600 dark:text-indigo-400 font-bold">{percentage}%</span>
+                <span className="text-[#0F766E] dark:text-[#14B8A6] font-bold">{percentage}%</span>
               </p>
             )}
           </div>
@@ -127,7 +127,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ user, complaints, activ
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id as any)}
-                className={`px-6 py-2 rounded-xl text-sm font-bold transition-all ${activeTab === tab.id ? 'bg-indigo-600 text-white shadow-lg' : 'text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400'}`}
+                className={`px-6 py-2 rounded-xl text-sm font-bold transition-all ${activeTab === tab.id ? 'bg-[#0F766E] text-white shadow-lg' : 'text-slate-500 dark:text-slate-400 hover:text-[#0F766E] dark:hover:text-[#14B8A6]'}`}
               >
                 {tab.label}
               </button>
@@ -168,7 +168,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ user, complaints, activ
                         <tr
                           key={c.id}
                           onClick={() => setSelectedComplaint(c)}
-                          className={`hover:bg-indigo-50/30 dark:hover:bg-indigo-900/10 cursor-pointer transition-colors ${selectedComplaint?.id === c.id ? 'bg-indigo-50/50 dark:bg-indigo-900/20' : ''}`}
+                          className={`hover:bg-[#F0FDF4] dark:hover:bg-[#0F766E]/10 cursor-pointer transition-colors ${selectedComplaint?.id === c.id ? 'bg-[#F0FDF4]/80 dark:bg-[#0F766E]/20' : ''}`}
                         >
                           <td className="px-6 py-5">
                             <div className="flex items-center gap-2">
@@ -187,15 +187,15 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ user, complaints, activ
                             <p className="text-xs text-slate-400 dark:text-slate-500">{new Date(c.createdAt).toLocaleDateString()}</p>
                           </td>
                           <td className="px-6 py-5">
-                            <span className={`px-2 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider ${c.status === ComplaintStatus.RESOLVED ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' :
-                                c.status === ComplaintStatus.IN_PROGRESS ? 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400' :
-                                  'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'
+                            <span className={`px-2 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider ${c.status === ComplaintStatus.RESOLVED ? 'bg-[#7091E6] text-white dark:bg-[#8697C4]/50 dark:text-white' :
+                              c.status === ComplaintStatus.IN_PROGRESS ? 'bg-[#8697C4] text-[#3D52A0] dark:bg-[#7091E6]/50 dark:text-[#8697C4]' :
+                                'bg-[#ADBBDA] text-[#3D52A0] dark:bg-[#3D52A0]/50 dark:text-[#ADBBDA]'
                               }`}>
                               {c.status.replace('_', ' ')}
                             </span>
                           </td>
                           <td className="px-6 py-5 text-right">
-                            <button className="text-indigo-600 dark:text-indigo-400 text-xs font-bold">Manage</button>
+                            <button className="text-[#0F766E] dark:text-[#14B8A6] text-xs font-bold">Manage</button>
                           </td>
                         </tr>
                       ))}
@@ -208,7 +208,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ user, complaints, activ
             {/* Detail Panel */}
             <div className="lg:col-span-1">
               {selectedComplaint ? (
-                <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-lg border border-indigo-50 dark:border-slate-800 p-6 sticky top-24 transition-colors">
+                <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-lg border border-[#D1FAE5]/30 dark:border-slate-800 p-6 sticky top-24 transition-colors">
                   <div className="flex justify-between items-start mb-6">
                     <div>
                       <h3 className="text-lg font-bold text-slate-900 dark:text-white">Complaint Details</h3>
@@ -242,7 +242,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ user, complaints, activ
                         <select
                           value={selectedComplaint.status}
                           onChange={(e) => handleUpdateStatus(selectedComplaint.id, e.target.value as ComplaintStatus)}
-                          className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold focus:ring-2 focus:ring-indigo-500 outline-none transition-all"
+                          className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold focus:ring-2 focus:ring-[#0F766E] outline-none transition-all"
                         >
                           {Object.values(ComplaintStatus).map(s => (
                             <option key={s} value={s}>{s.replace('_', ' ')}</option>
@@ -255,7 +255,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ user, complaints, activ
                         <select
                           value={selectedComplaint.assignedDept || ''}
                           onChange={(e) => handleAssignDept(selectedComplaint.id, e.target.value)}
-                          className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold focus:ring-2 focus:ring-indigo-500 outline-none transition-all"
+                          className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold focus:ring-2 focus:ring-[#0F766E] outline-none transition-all"
                         >
                           <option value="">Select Department</option>
                           {DEPARTMENTS.map(d => (
@@ -270,7 +270,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ user, complaints, activ
                           <button
                             onClick={handleAutoSuggest}
                             disabled={isSuggesting}
-                            className="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 flex items-center gap-1 hover:underline disabled:opacity-50"
+                            className="text-[10px] font-bold text-[#0F766E] dark:text-[#14B8A6] flex items-center gap-1 hover:underline disabled:opacity-50"
                           >
                             {isSuggesting ? 'Thinking...' : '✨ Suggest Response'}
                           </button>
@@ -278,7 +278,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ user, complaints, activ
                         <textarea
                           rows={2}
                           placeholder="Add a closing remark or note..."
-                          className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:ring-2 focus:ring-indigo-500 outline-none transition-all"
+                          className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:ring-2 focus:ring-[#0F766E] outline-none transition-all"
                           value={selectedComplaint.remarks || ''}
                           onChange={(e) => handleAddRemark(selectedComplaint.id, e.target.value)}
                         ></textarea>
@@ -353,8 +353,8 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ user, complaints, activ
                       {categoryData.map((entry, index) => (
                         <Cell
                           key={`cell-${index}`}
-                          fill="#6366f1"
-                          className="cursor-pointer transition-all duration-300 hover:fill-indigo-500"
+                          fill="#0F766E"
+                          className="cursor-pointer transition-all duration-300 hover:fill-[#0D9488]"
                         />
                       ))}
                     </Bar>
@@ -376,7 +376,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ user, complaints, activ
                 <input
                   type="text"
                   placeholder="Search log records..."
-                  className="w-full pl-10 pr-4 py-2 bg-slate-50 dark:bg-slate-800 border-none rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 outline-none transition-all"
+                  className="w-full pl-10 pr-4 py-2 bg-slate-50 dark:bg-slate-800 border-none rounded-xl text-sm focus:ring-2 focus:ring-[#0F766E] outline-none transition-all"
                   value={logSearch}
                   onChange={e => setLogSearch(e.target.value)}
                 />
@@ -410,7 +410,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ user, complaints, activ
                             {act.adminName}
                           </td>
                           <td className="px-6 py-4">
-                            <span className="px-2 py-1 rounded-md bg-indigo-50 dark:bg-indigo-900/20 text-indigo-600 dark:text-indigo-400 text-[10px] font-black uppercase tracking-wider">
+                            <span className="px-2 py-1 rounded-md bg-[#F0FDF4] dark:bg-[#0F766E]/50 text-[#0F766E] dark:text-[#6EE7B7] text-[10px] font-black uppercase tracking-wider">
                               {act.action}
                             </span>
                           </td>

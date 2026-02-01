@@ -53,9 +53,9 @@ const StudentDashboard: React.FC<StudentDashboardProps> = ({ user, complaints, o
 
   const getStatusColor = (status: ComplaintStatus) => {
     switch (status) {
-      case ComplaintStatus.PENDING: return 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400';
-      case ComplaintStatus.IN_PROGRESS: return 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400';
-      case ComplaintStatus.RESOLVED: return 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400';
+      case ComplaintStatus.PENDING: return 'bg-[#D1FAE5] text-[#0F766E] dark:bg-[#0F766E]/30 dark:text-[#6EE7B7]';
+      case ComplaintStatus.IN_PROGRESS: return 'bg-[#A7F3D0] text-[#059669] dark:bg-[#059669]/30 dark:text-[#A7F3D0]';
+      case ComplaintStatus.RESOLVED: return 'bg-[#0F766E] text-white dark:bg-[#14B8A6]/50 dark:text-white';
       default: return 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-400';
     }
   };
@@ -63,31 +63,31 @@ const StudentDashboard: React.FC<StudentDashboardProps> = ({ user, complaints, o
   const getUrgencyBadge = (urgency: UrgencyLevel) => {
     switch (urgency) {
       case UrgencyLevel.HIGH: return 'border-red-200 text-red-600 bg-red-50 dark:bg-red-900/20 dark:text-red-400';
-      case UrgencyLevel.MEDIUM: return 'border-amber-200 text-amber-600 bg-amber-50 dark:bg-amber-900/20 dark:text-amber-400';
+      case UrgencyLevel.MEDIUM: return 'border-[#D1FAE5] text-[#0F766E] bg-[#F0FDF4] dark:bg-[#0F766E]/20 dark:text-[#6EE7B7]';
       default: return 'border-slate-200 text-slate-500 bg-slate-50 dark:bg-slate-800 dark:text-slate-400';
     }
   };
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 transition-colors duration-300">
-      <Navbar 
-        user={user} 
-        onLogout={onLogout} 
-        isDarkMode={isDarkMode} 
-        toggleDarkMode={toggleDarkMode} 
+      <Navbar
+        user={user}
+        onLogout={onLogout}
+        isDarkMode={isDarkMode}
+        toggleDarkMode={toggleDarkMode}
         notifications={notifications}
         markNotificationsRead={markNotificationsRead}
       />
-      
+
       <main className="max-w-7xl mx-auto pt-24 px-4 pb-20">
         <header className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
           <div>
             <h1 className="text-3xl font-bold text-slate-900 dark:text-white">My Dashboard</h1>
             <p className="text-slate-500 dark:text-slate-400">Track and manage your submitted grievances</p>
           </div>
-          <button 
+          <button
             onClick={() => setShowModal(true)}
-            className="flex items-center justify-center px-6 py-3 bg-indigo-600 text-white rounded-xl font-bold shadow-lg hover:bg-indigo-700 transition-all gap-2"
+            className="flex items-center justify-center px-6 py-3 bg-[#0F766E] text-white rounded-xl font-bold shadow-lg hover:bg-[#0D9488] transition-all gap-2"
           >
             <Icons.Plus />
             New Complaint
@@ -97,10 +97,10 @@ const StudentDashboard: React.FC<StudentDashboardProps> = ({ user, complaints, o
         {/* Stats */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
           {[
-            { label: 'Total', value: complaints.length, color: 'text-indigo-600 dark:text-indigo-400' },
-            { label: 'Pending', value: complaints.filter(c => c.status === ComplaintStatus.PENDING).length, color: 'text-amber-600 dark:text-amber-400' },
-            { label: 'Active', value: complaints.filter(c => c.status === ComplaintStatus.IN_PROGRESS).length, color: 'text-blue-600 dark:text-blue-400' },
-            { label: 'Resolved', value: complaints.filter(c => c.status === ComplaintStatus.RESOLVED).length, color: 'text-green-600 dark:text-green-400' }
+            { label: 'Total', value: complaints.length, color: 'text-[#0F766E] dark:text-[#14B8A6]' },
+            { label: 'Pending', value: complaints.filter(c => c.status === ComplaintStatus.PENDING).length, color: 'text-[#059669] dark:text-[#6EE7B7]' },
+            { label: 'Active', value: complaints.filter(c => c.status === ComplaintStatus.IN_PROGRESS).length, color: 'text-[#10B981] dark:text-[#A7F3D0]' },
+            { label: 'Resolved', value: complaints.filter(c => c.status === ComplaintStatus.RESOLVED).length, color: 'text-[#14B8A6] dark:text-[#99F6E4]' }
           ].map((stat, i) => (
             <div key={i} className="bg-white dark:bg-slate-900 p-6 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-800 transition-colors">
               <p className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-1">{stat.label}</p>
@@ -128,14 +128,14 @@ const StudentDashboard: React.FC<StudentDashboardProps> = ({ user, complaints, o
                       <span className={`px-2 py-0.5 rounded border text-[10px] font-bold uppercase tracking-wide ${getUrgencyBadge(complaint.urgency)}`}>
                         {complaint.urgency} Priority
                       </span>
-                      <span className="text-xs text-slate-400 dark:text-slate-500 font-medium ml-auto md:ml-0">#{complaint.id.toUpperCase().substring(0,6)} • {new Date(complaint.createdAt).toLocaleDateString()}</span>
+                      <span className="text-xs text-slate-400 dark:text-slate-500 font-medium ml-auto md:ml-0">#{complaint.id.toUpperCase().substring(0, 6)} • {new Date(complaint.createdAt).toLocaleDateString()}</span>
                     </div>
                     <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-1">{complaint.title}</h3>
                     <p className="text-slate-500 dark:text-slate-400 text-sm line-clamp-2">{complaint.description}</p>
                   </div>
                   <div className="flex flex-col items-start md:items-end gap-2 shrink-0">
                     <span className="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-lg text-xs font-semibold">{complaint.category}</span>
-                    {complaint.isAnonymous && <span className="text-[10px] text-indigo-500 dark:text-indigo-400 font-bold uppercase tracking-widest">Submitted Anonymously</span>}
+                    {complaint.isAnonymous && <span className="text-[10px] text-[#0F766E] dark:text-[#14B8A6] font-bold uppercase tracking-widest">Submitted Anonymously</span>}
                   </div>
                 </div>
                 {complaint.remarks && (
@@ -164,10 +164,10 @@ const StudentDashboard: React.FC<StudentDashboardProps> = ({ user, complaints, o
               <div className="space-y-4">
                 <div>
                   <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Issue Title</label>
-                  <input 
-                    type="text" 
+                  <input
+                    type="text"
                     required
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500 outline-none transition-all"
+                    className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-[#0F766E] outline-none transition-all"
                     placeholder="Brief summary of your concern"
                     value={formData.title}
                     onChange={e => setFormData({ ...formData, title: e.target.value })}
@@ -176,8 +176,8 @@ const StudentDashboard: React.FC<StudentDashboardProps> = ({ user, complaints, o
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Category</label>
-                    <select 
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500 outline-none transition-all"
+                    <select
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-[#0F766E] outline-none transition-all"
                       value={formData.category}
                       onChange={e => setFormData({ ...formData, category: e.target.value as ComplaintCategory })}
                     >
@@ -188,8 +188,8 @@ const StudentDashboard: React.FC<StudentDashboardProps> = ({ user, complaints, o
                   </div>
                   <div>
                     <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Urgency</label>
-                    <select 
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500 outline-none transition-all"
+                    <select
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-[#0F766E] outline-none transition-all"
                       value={formData.urgency}
                       onChange={e => setFormData({ ...formData, urgency: e.target.value as UrgencyLevel })}
                     >
@@ -200,32 +200,32 @@ const StudentDashboard: React.FC<StudentDashboardProps> = ({ user, complaints, o
                   </div>
                 </div>
                 <div className="flex flex-col justify-end">
-                    <label className="flex items-center space-x-3 cursor-pointer select-none">
-                      <input 
-                        type="checkbox" 
-                        className="w-5 h-5 rounded text-indigo-600 focus:ring-indigo-500 bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700"
-                        checked={formData.isAnonymous}
-                        onChange={e => setFormData({ ...formData, isAnonymous: e.target.checked })}
-                      />
-                      <span className="text-sm font-medium text-slate-700 dark:text-slate-300">Submit Anonymously</span>
-                    </label>
-                  </div>
+                  <label className="flex items-center space-x-3 cursor-pointer select-none">
+                    <input
+                      type="checkbox"
+                      className="w-5 h-5 rounded text-[#3D52A0] focus:ring-[#7091E6] bg-white dark:bg-[#1A1A2E] border-[#ADBBDA]/50 dark:border-[#3D52A0]/50"
+                      checked={formData.isAnonymous}
+                      onChange={e => setFormData({ ...formData, isAnonymous: e.target.checked })}
+                    />
+                    <span className="text-sm font-medium text-[#3D52A0] dark:text-[#ADBBDA]">Submit Anonymously</span>
+                  </label>
+                </div>
                 <div>
                   <div className="flex justify-between items-center mb-2">
                     <label className="text-sm font-bold text-slate-700 dark:text-slate-300">Detailed Description</label>
-                    <button 
+                    <button
                       type="button"
                       disabled={isAnalyzing || !formData.title || !formData.description}
                       onClick={handleAIAnalyze}
-                      className="text-xs font-bold text-indigo-600 dark:text-indigo-400 flex items-center gap-1 hover:text-indigo-700 dark:hover:text-indigo-300 disabled:opacity-50"
+                      className="text-xs font-bold text-[#0F766E] dark:text-[#14B8A6] flex items-center gap-1 hover:text-[#059669] dark:hover:text-[#6EE7B7] disabled:opacity-50"
                     >
                       {isAnalyzing ? 'Analyzing...' : '✨ Suggest Smart Tags'}
                     </button>
                   </div>
-                  <textarea 
+                  <textarea
                     rows={4}
                     required
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500 outline-none transition-all"
+                    className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-[#0F766E] outline-none transition-all"
                     placeholder="Describe your issue in detail..."
                     value={formData.description}
                     onChange={e => setFormData({ ...formData, description: e.target.value })}
@@ -233,16 +233,16 @@ const StudentDashboard: React.FC<StudentDashboardProps> = ({ user, complaints, o
                 </div>
               </div>
               <div className="flex justify-end gap-3 pt-4 border-t border-slate-50 dark:border-slate-800">
-                <button 
+                <button
                   type="button"
                   onClick={() => setShowModal(false)}
                   className="px-6 py-3 font-bold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"
                 >
                   Cancel
                 </button>
-                <button 
+                <button
                   type="submit"
-                  className="px-8 py-3 bg-indigo-600 text-white rounded-xl font-bold shadow-lg shadow-indigo-100 dark:shadow-indigo-900/20 hover:bg-indigo-700 transition-all"
+                  className="px-8 py-3 bg-[#0F766E] text-white rounded-xl font-bold shadow-lg shadow-[#0F766E]/20 hover:bg-[#0D9488] transition-all"
                 >
                   Submit Complaint
                 </button>

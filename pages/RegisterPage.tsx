@@ -13,14 +13,14 @@ interface RegisterPageProps {
   markNotificationsRead: () => void;
 }
 
-const RegisterPage: React.FC<RegisterPageProps> = ({ 
-  onRegister, 
-  onBack, 
-  onLogin, 
-  isDarkMode, 
-  toggleDarkMode, 
-  notifications, 
-  markNotificationsRead 
+const RegisterPage: React.FC<RegisterPageProps> = ({
+  onRegister,
+  onBack,
+  onLogin,
+  isDarkMode,
+  toggleDarkMode,
+  notifications,
+  markNotificationsRead
 }) => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -33,17 +33,17 @@ const RegisterPage: React.FC<RegisterPageProps> = ({
 
   return (
     <div className="min-h-screen hero-gradient flex flex-col transition-colors duration-300">
-      <Navbar 
-        onAction={(a) => a === 'LOGIN' && onLogin()} 
-        isDarkMode={isDarkMode} 
-        toggleDarkMode={toggleDarkMode} 
+      <Navbar
+        onAction={(a) => a === 'LOGIN' && onLogin()}
+        isDarkMode={isDarkMode}
+        toggleDarkMode={toggleDarkMode}
         notifications={notifications}
         markNotificationsRead={markNotificationsRead}
       />
 
       <div className="flex-1 flex items-center justify-center p-6 pt-24">
         <div className="w-full max-w-md">
-          <button 
+          <button
             onClick={onBack}
             className="mb-8 flex items-center text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition-colors"
           >
@@ -53,7 +53,7 @@ const RegisterPage: React.FC<RegisterPageProps> = ({
 
           <div className="glass rounded-3xl p-8 shadow-2xl border-white/50 dark:border-slate-800 transition-all">
             <div className="text-center mb-8">
-              <div className="w-12 h-12 bg-indigo-600 rounded-xl flex items-center justify-center text-white font-bold text-2xl mx-auto mb-4">R</div>
+              <div className="w-12 h-12 bg-[#0F766E] rounded-xl flex items-center justify-center text-white font-bold text-2xl mx-auto mb-4">R</div>
               <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Create Account</h1>
               <p className="text-slate-500 dark:text-slate-400 text-sm">Join Resolvea to voice your concerns</p>
             </div>
@@ -61,10 +61,10 @@ const RegisterPage: React.FC<RegisterPageProps> = ({
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
                 <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Full Name</label>
-                <input 
-                  type="text" 
+                <input
+                  type="text"
                   required
-                  className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all placeholder:text-slate-400 dark:placeholder:text-slate-600"
+                  className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0F766E] focus:border-transparent transition-all placeholder:text-slate-400 dark:placeholder:text-slate-600"
                   placeholder="John Doe"
                   value={name}
                   onChange={e => setName(e.target.value)}
@@ -72,10 +72,10 @@ const RegisterPage: React.FC<RegisterPageProps> = ({
               </div>
               <div>
                 <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">College Email</label>
-                <input 
-                  type="email" 
+                <input
+                  type="email"
                   required
-                  className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all placeholder:text-slate-400 dark:placeholder:text-slate-600"
+                  className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0F766E] focus:border-transparent transition-all placeholder:text-slate-400 dark:placeholder:text-slate-600"
                   placeholder="you@college.edu"
                   value={email}
                   onChange={e => setEmail(e.target.value)}
@@ -83,25 +83,26 @@ const RegisterPage: React.FC<RegisterPageProps> = ({
               </div>
               <div>
                 <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Password</label>
-                <input 
-                  type="password" 
+                <input
+                  type="password"
                   required
-                  className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all placeholder:text-slate-400 dark:placeholder:text-slate-600"
+                  minLength={8}
+                  className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0F766E] focus:border-transparent transition-all placeholder:text-slate-400 dark:placeholder:text-slate-600"
                   placeholder="Minimum 8 characters"
                   value={password}
                   onChange={e => setPassword(e.target.value)}
                 />
               </div>
-              <button 
+              <button
                 type="submit"
-                className="w-full py-3 bg-indigo-600 text-white rounded-xl font-bold shadow-lg shadow-indigo-200 dark:shadow-indigo-900/20 hover:bg-indigo-700 hover:shadow-xl transition-all"
+                className="w-full py-3 bg-[#0F766E] text-white rounded-xl font-bold shadow-lg shadow-[#0F766E]/20 hover:bg-[#0D9488] hover:shadow-xl transition-all"
               >
                 Register
               </button>
             </form>
 
             <p className="text-center mt-6 text-sm text-slate-500 dark:text-slate-400">
-              Already have an account? <button onClick={onLogin} className="text-indigo-600 dark:text-indigo-400 font-bold hover:underline">Sign In</button>
+              Already have an account? <button onClick={onLogin} className="text-[#0F766E] dark:text-[#14B8A6] font-bold hover:underline">Sign In</button>
             </p>
           </div>
         </div>

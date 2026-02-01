@@ -13,14 +13,14 @@ interface NavbarProps {
   markNotificationsRead: () => void;
 }
 
-const Navbar: React.FC<NavbarProps> = ({ 
-  user, 
-  onLogout, 
-  onAction, 
-  isDarkMode, 
-  toggleDarkMode, 
-  notifications = [], 
-  markNotificationsRead 
+const Navbar: React.FC<NavbarProps> = ({
+  user,
+  onLogout,
+  onAction,
+  isDarkMode,
+  toggleDarkMode,
+  notifications = [],
+  markNotificationsRead
 }) => {
   const [showNotifs, setShowNotifs] = useState(false);
   const unreadCount = notifications.filter(n => !n.isRead && (n.userId === user?.id || (user?.role === 'ADMIN' && n.userId === 'ADMIN'))).length;
@@ -36,12 +36,12 @@ const Navbar: React.FC<NavbarProps> = ({
     <nav className="fixed top-0 w-full z-50 glass border-b border-slate-200 dark:border-slate-800 h-16 flex items-center px-4 md:px-8 transition-all">
       <div className="max-w-7xl mx-auto w-full flex justify-between items-center">
         <div className="flex items-center space-x-2 cursor-pointer" onClick={() => window.location.reload()}>
-          <div className="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-lg">R</div>
+          <div className="w-10 h-10 bg-[#0F766E] rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-lg">R</div>
           <span className="text-xl font-bold tracking-tight text-slate-800 dark:text-slate-100 hidden sm:inline">Resolvea</span>
         </div>
 
         <div className="flex items-center space-x-3 sm:space-x-4">
-          <button 
+          <button
             onClick={toggleDarkMode}
             className="p-2 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 dark:text-slate-400 transition-colors"
             title="Toggle Theme"
@@ -51,9 +51,9 @@ const Navbar: React.FC<NavbarProps> = ({
 
           {user && (
             <div className="relative">
-              <button 
+              <button
                 onClick={handleToggleNotifs}
-                className={`p-2 rounded-xl transition-colors relative ${showNotifs ? 'bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600' : 'text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 dark:text-slate-400'}`}
+                className={`p-2 rounded-xl transition-colors relative ${showNotifs ? 'bg-[#D1FAE5] dark:bg-[#0F766E]/50 text-[#0F766E]' : 'text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 dark:text-slate-400'}`}
               >
                 <Icons.Bell />
                 {unreadCount > 0 && (
@@ -67,7 +67,7 @@ const Navbar: React.FC<NavbarProps> = ({
                 <div className="absolute right-0 mt-3 w-72 sm:w-80 glass dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-100 dark:border-slate-800 overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200">
                   <div className="p-4 border-b border-slate-50 dark:border-slate-800 flex justify-between items-center">
                     <h4 className="font-bold text-sm dark:text-white">Notifications</h4>
-                    <span className="text-[10px] bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-300 px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">Updates</span>
+                    <span className="text-[10px] bg-[#D1FAE5] dark:bg-[#0F766E]/70 text-[#0F766E] dark:text-white px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">Updates</span>
                   </div>
                   <div className="max-h-80 overflow-y-auto">
                     {currentNotifications.length === 0 ? (
@@ -93,7 +93,7 @@ const Navbar: React.FC<NavbarProps> = ({
                 <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">{user.name}</span>
                 <span className="text-xs text-slate-500 dark:text-slate-400 uppercase tracking-widest">{user.role}</span>
               </div>
-              <button 
+              <button
                 onClick={onLogout}
                 className="px-3 sm:px-4 py-2 rounded-lg text-sm font-medium border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 dark:text-slate-200 transition-colors"
               >
@@ -102,15 +102,15 @@ const Navbar: React.FC<NavbarProps> = ({
             </div>
           ) : (
             <div className="flex items-center space-x-3">
-              <button 
+              <button
                 onClick={() => onAction?.('LOGIN')}
-                className="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+                className="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-[#0F766E] dark:hover:text-[#14B8A6] transition-colors"
               >
                 Sign In
               </button>
-              <button 
+              <button
                 onClick={() => onAction?.('REGISTER')}
-                className="px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700 transition-shadow shadow-md hover:shadow-lg"
+                className="px-4 py-2 bg-[#0F766E] text-white rounded-lg text-sm font-medium hover:bg-[#0D9488] transition-shadow shadow-md hover:shadow-lg"
               >
                 Get Started
               </button>
