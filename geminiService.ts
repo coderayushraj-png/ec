@@ -1,11 +1,26 @@
 
 import { GoogleGenAI, Type } from "@google/genai";
 
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+
+let ai: GoogleGenAI | null = null;
+
+const getAiClient = () => {
+  if (!ai) {
+    const apiKey = process.env.API_KEY || process.env.GEMINI_API_KEY;
+    if (!apiKey) {
+      console.warn("Gemini API Key is missing. AI features will not work.");
+      return null;
+    }
+    ai = new GoogleGenAI({ apiKey });
+  }
+  return ai;
+};
 
 export async function analyzeComplaint(title: string, description: string) {
   try {
-    const response = await ai.models.generateContent({
+    const client = getAiClient();
+    if (!client) return null;
+    const response = await client.models.generateContent({
       model: "gemini-3-flash-preview",
       contents: `Analyze the following college complaint and provide:
       1. Suggested category (Academic, Hostel, Faculty, Infrastructure, or Others)
@@ -37,7 +52,9 @@ export async function analyzeComplaint(title: string, description: string) {
 
 export async function suggestResolution(title: string, description: string) {
   try {
-    const response = await ai.models.generateContent({
+    const client = getAiClient();
+    if (!client) return "Issue acknowledged (AI Unavailable).";
+    const response = await client.models.generateContent({
       model: "gemini-3-flash-preview",
       contents: `You are a college administrator. Draft a professional, empathetic, and short resolution remark (max 30 words) for the following student complaint:
       
